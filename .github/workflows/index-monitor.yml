@@ -107,7 +107,7 @@ jobs:
     name: Re-upload index.yaml
     needs: [validation-check, integrity-check]
     if: ${{ always() && github.repository_owner == 'bitnami' && (needs.validation-check.outputs.result != 'ok' || needs.integrity-check.outputs.result != 'ok') }}
-    uses: bitnami/charts/.github/workflows/sync-chart-cloudflare-index.yml@index
+    uses: bitnami/charts/.github/workflows/sync-chart-cloudflare-index.yml@b4914fc8e81c04295f16b6b8470e586317c7cee0 # index
     secrets: inherit
     permissions:
       contents: read
@@ -115,7 +115,7 @@ jobs:
     name: Send notification
     needs: [validation-check, integrity-check]
     if: ${{ always() && github.repository_owner == 'bitnami' && (needs.validation-check.outputs.result != 'ok' || needs.integrity-check.outputs.result != 'ok') }}
-    uses: bitnami/support/.github/workflows/gchat-notification.yml@main
+    uses: bitnami/support/.github/workflows/gchat-notification.yml@4d99d887d65e21b95a4d367b00aff61356e55abb # main
     with:
       workflow: ${{ github.workflow }}
       job-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
