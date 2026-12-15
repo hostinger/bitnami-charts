@@ -19,7 +19,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
 jobs:
   get-chart:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     name: Get modified charts
     permissions:
       pull-requests: read
@@ -34,7 +34,7 @@ jobs:
           pr-url: "${{ github.event.pull_request.url }}"
           pr-number: "${{ github.event.pull_request.number }}"
   update-pr:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [get-chart]
     name: Automatically update README, CRDs and CHANGELOG
     permissions:

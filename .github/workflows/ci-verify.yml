@@ -19,7 +19,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
 jobs:
   get-chart:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     name: Get modified charts
     permissions:
       pull-requests: read
@@ -34,7 +34,7 @@ jobs:
           pr-url: "${{ github.event.pull_request.url }}"
           pr-number: "${{ github.event.pull_request.number }}"
   chart-tests:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [get-chart]
     name: Look for hardcoded images
     if: needs.get-chart.outputs.result == 'ok'
@@ -105,7 +105,7 @@ jobs:
             fi
           fi
   verify:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [get-chart]
     name: Run linter and kubescape
     permissions:

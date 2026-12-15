@@ -11,7 +11,7 @@ permissions: {}
 jobs:
   integrity-check:
     name: Compare the index.yaml checksums remote and locally
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     permissions:
       contents: read
     outputs:
@@ -58,7 +58,7 @@ jobs:
             }
   validation-check:
     name: Validate the helm repository can be added and updated
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     permissions:
       contents: read
     outputs:
