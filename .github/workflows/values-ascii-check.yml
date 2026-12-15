@@ -12,7 +12,7 @@ on:
 permissions: {}
 jobs:
   values-ascii:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     permissions:
       contents: read
     steps:

@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   find-new-releases:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     name: Find new releases
     outputs:
       new-releases: ${{ steps.get-new-releases.outputs.new-releases }}
@@ -48,7 +48,7 @@ jobs:
           fi
           echo "new-releases=$new_releases" >> $GITHUB_OUTPUT
   update-index:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs:
       - find-new-releases
     name: Update index

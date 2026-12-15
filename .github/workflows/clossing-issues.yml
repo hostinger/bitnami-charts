@@ -11,7 +11,7 @@ on:
 permissions: {}
 jobs:
   stale:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     if: ${{ github.repository_owner == 'bitnami' }}
     steps:
       - uses: actions/stale@1e223db275d687790206a7acac4d1a11bd6fe629
